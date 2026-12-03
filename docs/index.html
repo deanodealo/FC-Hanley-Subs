@@ -1,1145 +1,438 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>FC Hanley | Youth Football Club in Stoke-on-Trent</title>
-    <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@400;600;700;800;900&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/styles.css">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Merry Christmas from FC Hanley | Youth Football Club in Stoke-on-Trent</title>
+<meta name="description" content="Merry Christmas from everyone at FC Hanley — Christmas break dates, holiday camps and club news.">
 <meta name="theme-color" content="#0A1628">
 <link rel="manifest" href="manifest.json">
-<script src="add-to-home.js" defer></script>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@400;600;700;800;900&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<!--
+  ════════════════════════════════════════════════════════════
+  FC HANLEY — TEMPORARY CHRISTMAS HOME PAGE
+  Self-contained: all styles and scripts are in this file.
 
+  TO GO LIVE:
+    1. Rename current index.html  →  index-main.html
+    2. Rename this file           →  index.html
+  TO SWITCH BACK IN JANUARY:
+    Reverse the two renames.
+
+  Anything marked  ✏️ UPDATE  needs real dates/details.
+  ════════════════════════════════════════════════════════════
+-->
 <style>
-/* ── Ball-roll header animation ─────────────────────────────
-   Only runs on desktop (min-width: 769px) to avoid layout
-   issues with the mobile centred/absolute logo position.
-   ──────────────────────────────────────────────────────── */
-
-/* Wrap the logo img in a relative container so ghosts stack */
-.ball-group {
-    position: relative;
-    height: 44px;          /* matches .header-logo img height */
-    width: 44px;
-    flex-shrink: 0;
+:root{
+  --navy:#0A1628; --navy-mid:#0D2040; --blue:#0057B8; --blue-light:#0078D7;
+  --accent:#00A8FF; --gold:#FFB800; --red:#D7263D; --red-dark:#A3172A;
+  --green:#1E8E5A; --white:#fff; --off-white:#F4F6FA; --grey:#8A9BB0; --text:#1A2B40;
 }
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:'DM Sans',sans-serif;color:var(--text);background:var(--off-white);line-height:1.6;-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}
+img{max-width:100%;display:block}
 
-.ball-group .ball-real,
-.ball-group .ball-ghost img {
-    height: 44px;
-    width: auto;
-    display: block;
+/* ── Snow canvas ── */
+#snow{position:fixed;inset:0;pointer-events:none;z-index:60}
+
+/* ── Header ── */
+header{position:fixed;top:0;left:0;right:0;z-index:50;display:flex;align-items:center;gap:1rem;
+  padding:.75rem 1.5rem;background:rgba(10,22,40,.88);backdrop-filter:blur(10px);
+  border-bottom:3px solid transparent;border-image:repeating-linear-gradient(90deg,var(--red) 0 18px,#fff 18px 36px) 1}
+.logo{display:flex;align-items:center;gap:.6rem;color:#fff}
+.logo img{height:42px}
+.logo span{font-family:'Barlow Condensed';font-weight:800;font-size:1.4rem;letter-spacing:.04em;text-transform:uppercase}
+.site-nav{margin-left:auto;display:flex;gap:1.4rem;align-items:center}
+.site-nav a{color:rgba(255,255,255,.8);font-weight:500;font-size:.92rem}
+.site-nav a:hover{color:#fff}
+.site-nav .cta{background:var(--red);color:#fff;padding:.45rem 1rem;border-radius:999px}
+.site-nav .cta:hover{background:var(--red-dark)}
+.burger{display:none;margin-left:auto;background:none;border:0;cursor:pointer;padding:.4rem}
+.burger span{display:block;width:24px;height:2px;background:#fff;margin:5px 0;border-radius:2px}
+.drawer{position:fixed;top:0;left:0;bottom:0;width:280px;background:var(--navy);z-index:70;transform:translateX(-100%);
+  transition:transform .3s ease;padding:1.5rem;display:flex;flex-direction:column;gap:.3rem}
+.drawer.open{transform:none}
+.drawer a{color:#fff;padding:.75rem .5rem;border-bottom:1px solid rgba(255,255,255,.08);font-weight:500}
+.drawer .close{align-self:flex-end;background:none;border:0;color:#fff;font-size:1.4rem;cursor:pointer;margin-bottom:.5rem}
+.overlay{position:fixed;inset:0;background:rgba(0,0,0,.5);z-index:65;opacity:0;pointer-events:none;transition:opacity .3s}
+.overlay.open{opacity:1;pointer-events:auto}
+@media(max-width:860px){.site-nav{display:none}.burger{display:block}}
+
+/* ── Hero ── */
+.hero{position:relative;min-height:100vh;display:flex;align-items:center;justify-content:center;text-align:center;
+  padding:7rem 1.5rem 5rem;color:#fff;overflow:hidden;
+  background:radial-gradient(ellipse at 50% 30%,#14305c 0%,var(--navy-mid) 45%,var(--navy) 100%)}
+.hero::before{content:"";position:absolute;inset:0;
+  background:radial-gradient(2px 2px at 12% 18%,#fff8 50%,transparent),radial-gradient(1.5px 1.5px at 78% 12%,#fff9 50%,transparent),
+  radial-gradient(1.5px 1.5px at 34% 8%,#fff6 50%,transparent),radial-gradient(2px 2px at 88% 34%,#fff7 50%,transparent),
+  radial-gradient(1px 1px at 58% 22%,#fff9 50%,transparent),radial-gradient(1.5px 1.5px at 6% 42%,#fff6 50%,transparent)}
+/* Fairy lights */
+.lights{position:absolute;top:62px;left:0;right:0;height:60px;pointer-events:none}
+.lights svg{width:100%;height:100%}
+.bulb{animation:twinkle 1.6s ease-in-out infinite}
+.bulb:nth-child(3n){animation-delay:.5s}.bulb:nth-child(3n+1){animation-delay:1s}
+@keyframes twinkle{0%,100%{opacity:1}50%{opacity:.35}}
+/* Snowy pitch at bottom */
+.hero-ground{position:absolute;left:0;right:0;bottom:0;height:140px;pointer-events:none}
+.hero-inner{position:relative;z-index:2;max-width:780px}
+.badge-wrap{position:relative;width:150px;margin:0 auto 1.4rem}
+.badge-wrap img{width:150px;filter:drop-shadow(0 0 28px rgba(255,184,0,.35));animation:float 4s ease-in-out infinite}
+.badge-wrap .hat{position:absolute;width:96px;top:-34px;right:-28px;transform:rotate(18deg);animation:float 4s ease-in-out infinite}
+@keyframes float{0%,100%{translate:0 0}50%{translate:0 -8px}}
+.eyebrow{display:inline-block;font-family:'Barlow Condensed';font-weight:700;letter-spacing:.25em;text-transform:uppercase;
+  font-size:.9rem;color:var(--gold);margin-bottom:.6rem}
+.hero h1{font-family:'Barlow Condensed';font-weight:900;text-transform:uppercase;line-height:.92;
+  font-size:clamp(3.2rem,11vw,7rem);letter-spacing:.01em}
+.hero h1 .red{color:var(--red);text-shadow:0 0 30px rgba(215,38,61,.45)}
+.hero h1 .gold{color:var(--gold)}
+.hero p.tag{margin:1.2rem auto 0;max-width:560px;font-size:1.1rem;color:rgba(255,255,255,.82)}
+.btns{display:flex;gap:.8rem;justify-content:center;flex-wrap:wrap;margin-top:2rem}
+.btn{display:inline-block;padding:.9rem 1.7rem;border-radius:999px;font-weight:600;font-size:.98rem;transition:transform .2s,background .2s}
+.btn:hover{transform:translateY(-2px)}
+.btn-red{background:var(--red);color:#fff;box-shadow:0 8px 24px rgba(215,38,61,.35)}
+.btn-red:hover{background:var(--red-dark)}
+.btn-ghost{border:2px solid rgba(255,255,255,.5);color:#fff}
+.btn-ghost:hover{background:rgba(255,255,255,.1)}
+.btn-navy{background:var(--navy);color:#fff}
+
+/* Countdown */
+.countdown{display:flex;gap:.7rem;justify-content:center;margin-top:2.4rem}
+.cd{background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.14);border-radius:14px;padding:.8rem .6rem;min-width:78px}
+.cd b{display:block;font-family:'Barlow Condensed';font-weight:800;font-size:2.4rem;line-height:1;color:#fff}
+.cd small{font-size:.7rem;letter-spacing:.15em;text-transform:uppercase;color:var(--gold)}
+.cd-label{margin-top:.8rem;font-size:.85rem;color:rgba(255,255,255,.6)}
+
+/* ── Sections ── */
+section{padding:5rem 1.5rem}
+.wrap{max-width:1140px;margin:0 auto}
+.s-head{text-align:center;margin-bottom:2.8rem}
+.s-eyebrow{font-family:'Barlow Condensed';font-weight:700;letter-spacing:.22em;text-transform:uppercase;font-size:.85rem;color:var(--red)}
+.s-title{font-family:'Barlow Condensed';font-weight:800;text-transform:uppercase;font-size:clamp(2.2rem,5vw,3.2rem);line-height:1;color:var(--navy);margin-top:.3rem}
+
+/* Message */
+.message{background:#fff}
+.message .wrap{max-width:760px;text-align:center}
+.message p{font-size:1.08rem;color:#3a4b61;margin-top:1.2rem}
+.message .sign{font-family:'Barlow Condensed';font-weight:700;font-size:1.3rem;color:var(--navy);margin-top:1.6rem;letter-spacing:.03em}
+.holly{font-size:1.8rem;letter-spacing:.4rem}
+
+/* Christmas info cards */
+.xmas-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:1.4rem}
+.x-card{position:relative;background:#fff;border-radius:18px;padding:2rem 1.6rem 1.6rem;box-shadow:0 6px 24px rgba(10,22,40,.07);overflow:hidden;
+  border-top:6px solid var(--red)}
+.x-card:nth-child(2){border-top-color:var(--green)}
+.x-card:nth-child(3){border-top-color:var(--gold)}
+.x-card:nth-child(4){border-top-color:var(--blue)}
+.x-card .ico{font-size:2rem}
+.x-card h3{font-family:'Barlow Condensed';font-weight:800;text-transform:uppercase;font-size:1.5rem;color:var(--navy);margin:.5rem 0 .4rem;line-height:1.1}
+.x-card p{color:#4a5b70;font-size:.95rem}
+.x-card .when{display:inline-block;margin-top:1rem;font-weight:600;font-size:.82rem;background:var(--off-white);color:var(--navy);padding:.35rem .8rem;border-radius:999px}
+.x-card a.more{display:inline-block;margin-top:1rem;font-weight:600;color:var(--red)}
+
+/* Advent-style quick links */
+.advent{background:var(--navy);color:#fff;position:relative}
+.advent .s-title{color:#fff}
+.advent .s-eyebrow{color:var(--gold)}
+.doors{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:1rem}
+.door{position:relative;background:linear-gradient(160deg,var(--red),var(--red-dark));border-radius:14px;padding:1.4rem 1rem 1.1rem;
+  min-height:150px;display:flex;flex-direction:column;justify-content:flex-end;overflow:hidden;transition:transform .25s,box-shadow .25s;
+  border:2px dashed rgba(255,255,255,.25)}
+.door:nth-child(even){background:linear-gradient(160deg,var(--green),#13633e)}
+.door:nth-child(3n){background:linear-gradient(160deg,var(--blue),#003d82)}
+.door:hover{transform:translateY(-4px) rotate(-1deg);box-shadow:0 12px 30px rgba(0,0,0,.35)}
+.door .num{position:absolute;top:.6rem;left:.8rem;font-family:'Barlow Condensed';font-weight:900;font-size:2.2rem;color:rgba(255,255,255,.22)}
+.door .e{position:absolute;top:.8rem;right:.8rem;font-size:1.6rem}
+.door b{font-family:'Barlow Condensed';font-weight:700;font-size:1.25rem;text-transform:uppercase;letter-spacing:.02em}
+.door small{color:rgba(255,255,255,.75);font-size:.8rem}
+
+/* Sponsors */
+.sponsors{background:#fff;padding:3.5rem 0;overflow:hidden}
+.sponsors .lbl{text-align:center;font-family:'Barlow Condensed';font-weight:700;letter-spacing:.2em;text-transform:uppercase;color:var(--grey);margin-bottom:1.6rem}
+.track{display:flex;gap:3rem;width:max-content;animation:scroll 32s linear infinite}
+.track img{height:64px;width:auto;object-fit:contain}
+@keyframes scroll{to{transform:translateX(-50%)}}
+
+/* Footer */
+footer{background:var(--navy);color:rgba(255,255,255,.7);padding:3rem 1.5rem 2rem;text-align:center;font-size:.9rem;
+  border-top:6px solid transparent;border-image:repeating-linear-gradient(90deg,var(--red) 0 18px,#fff 18px 36px) 1}
+footer img.badge{height:64px;margin:0 auto 1rem}
+footer .links{display:flex;gap:1.4rem;justify-content:center;flex-wrap:wrap;margin:1rem 0 1.4rem}
+footer .links a:hover{color:#fff}
+footer .small{font-size:.78rem;color:rgba(255,255,255,.35)}
+
+/* Fade up */
+.fade{opacity:0;transform:translateY(24px);transition:opacity .7s ease,transform .7s ease}
+.fade.in{opacity:1;transform:none}
+
+@media(max-width:560px){
+  .cd{min-width:64px}.cd b{font-size:1.9rem}
+  section{padding:3.8rem 1.2rem}
 }
-
-/* Ghost shells cap the maximum opacity for each layer */
-.ghost-shell {
-    position: absolute;
-    inset: 0;
-    opacity: var(--ghost-op, 0.3);
-    pointer-events: none;
-}
-
-.ball-ghost {
-    position: absolute;
-    inset: 0;
-    opacity: 0;   /* driven to 0→1 by ghost-pulse keyframe */
-    filter: blur(0px);
-}
-.ghost-1 { filter: blur(1px);   }
-.ghost-2 { filter: blur(2.5px); }
-.ghost-3 { filter: blur(4px);   }
-
-.ball-real {
-    position: absolute;
-    inset: 0;
-    z-index: 3;
-    height: 44px;
-    width: auto;
-}
-
-/* ── Keyframes ─────────────────────────────────────────── */
-
-/*  Ball sweeps RIGHT (erasing text) then rolls back LEFT home.
-    Translation distance: 260px clears the "FC Hanley" text
-    at typical desktop header widths.                        */
-@keyframes ball-sweep {
-    0%   { transform: translateX(0px)   rotate(0deg);   }
-    30%  { transform: translateX(260px) rotate(540deg); }
-    38%  { transform: translateX(260px) rotate(540deg); }
-    70%  { transform: translateX(0px)   rotate(360deg); }
-    80%  { transform: translateX(-5px)  rotate(356deg); }
-    90%  { transform: translateX(2px)   rotate(358deg); }
-    100% { transform: translateX(0px)   rotate(360deg); }
-}
-
-/* Ghost appears during motion, hides when ball is stationary */
-@keyframes ghost-pulse {
-    0%   { opacity: 0; }
-    8%   { opacity: 1; }
-    28%  { opacity: 1; }
-    36%  { opacity: 0; }
-    50%  { opacity: 0; }
-    56%  { opacity: 1; }
-    68%  { opacity: 1; }
-    78%  { opacity: 0; }
-    100% { opacity: 0; }
-}
-
-/* Text erases left→right as ball sweeps right,
-   re-prints left→right as ball returns          */
-@keyframes text-wipe {
-    0%   { clip-path: inset(0 0%   0 0); }
-    5%   { clip-path: inset(0 10%  0 0); }
-    18%  { clip-path: inset(0 60%  0 0); }
-    28%  { clip-path: inset(0 100% 0 0); }
-    38%  { clip-path: inset(0 100% 0 0); }
-    52%  { clip-path: inset(0 100% 0 0); }
-    60%  { clip-path: inset(0 55%  0 0); }
-    70%  { clip-path: inset(0 0%   0 0); }
-    100% { clip-path: inset(0 0%   0 0); }
-}
-
-/* ── Animation classes (added by JS) ───────────────────── */
-
-/* Mobile: shorter sweep, no ghost trail */
-.ball-group.anim .ball-real {
-    animation: ball-sweep-mobile 2.2s cubic-bezier(0.4,0,0.2,1) 0.3s both;
-}
-#headerLogoName.anim {
-    animation: text-wipe-mobile 2.2s linear 0.3s both;
-}
-.ball-group.anim .ghost-1,
-.ball-group.anim .ghost-2,
-.ball-group.anim .ghost-3 {
-    animation: none;
-    opacity: 0;
-}
-
-@keyframes ball-sweep-mobile {
-    0%   { transform: translateX(0px)   rotate(0deg);   }
-    30%  { transform: translateX(120px) rotate(540deg); }
-    38%  { transform: translateX(120px) rotate(540deg); }
-    70%  { transform: translateX(0px)   rotate(360deg); }
-    80%  { transform: translateX(-4px)  rotate(356deg); }
-    90%  { transform: translateX(2px)   rotate(358deg); }
-    100% { transform: translateX(0px)   rotate(360deg); }
-}
-
-@keyframes text-wipe-mobile {
-    0%   { clip-path: inset(0 0%   0 0); }
-    8%   { clip-path: inset(0 20%  0 0); }
-    22%  { clip-path: inset(0 100% 0 0); }
-    38%  { clip-path: inset(0 100% 0 0); }
-    52%  { clip-path: inset(0 100% 0 0); }
-    65%  { clip-path: inset(0 50%  0 0); }
-    72%  { clip-path: inset(0 0%   0 0); }
-    100% { clip-path: inset(0 0%   0 0); }
-}
-
-/* Desktop: full sweep with ghost trail */
-@media (min-width: 769px) {
-    .ball-group.anim .ball-real {
-        animation: ball-sweep 2.2s cubic-bezier(0.4,0,0.2,1) 0.3s both;
-    }
-    #headerLogoName.anim {
-        animation: text-wipe 2.2s linear 0.3s both;
-    }
-    .ball-group.anim .ghost-1 {
-        animation:
-            ball-sweep  2.2s cubic-bezier(0.4,0,0.2,1) 0.36s both,
-            ghost-pulse 2.2s ease                       0.36s both;
-    }
-    .ball-group.anim .ghost-2 {
-        animation:
-            ball-sweep  2.2s cubic-bezier(0.4,0,0.2,1) 0.44s both,
-            ghost-pulse 2.2s ease                       0.44s both;
-    }
-    .ball-group.anim .ghost-3 {
-        animation:
-            ball-sweep  2.2s cubic-bezier(0.4,0,0.2,1) 0.54s both,
-            ghost-pulse 2.2s ease                       0.54s both;
-    }
-}
-
-/* Respect reduced motion preference */
-@media (prefers-reduced-motion: reduce) {
-    .ball-group.anim .ball-real,
-    .ball-group.anim .ghost-1,
-    .ball-group.anim .ghost-2,
-    .ball-group.anim .ghost-3,
-    #headerLogoName.anim {
-        animation: none !important;
-        clip-path: none !important;
-        transform: none !important;
-        opacity: 1 !important;
-    }
-    .ghost-shell { display: none; }
+@media(prefers-reduced-motion:reduce){
+  *{animation:none!important;transition:none!important}
+  .fade{opacity:1;transform:none}
 }
 </style>
 </head>
 <body>
 
-<!-- DRAWER OVERLAY -->
-<div class="nav-overlay" id="navOverlay" onclick="closeDrawer()"></div>
+<canvas id="snow" aria-hidden="true"></canvas>
 
-<!-- SLIDE-IN DRAWER -->
-<nav class="drawer" id="drawer">
-    <div class="drawer-header">
-        <img src="https://fchanley.com/images/HanleyBadge.png" alt="FC Hanley">
-        <button class="drawer-close" onclick="closeDrawer()">✕</button>
-    </div>
-    <div class="drawer-links">
-        <a href="coaching-school.html"><span class="d-icon">⚽</span> Coaching School</a>
-        <a href="holidaycamps.html"><span class="d-icon">🏕️</span> Holiday Camps</a>
-        <a href="fixtures.html"><span class="d-icon">📅</span> Fixtures</a>
-        <a href="toptier.html"><span class="d-icon">🎖️</span> Top Tier Trophies</a>
-        <a href="shop.html"><span class="d-icon">🛒</span> Shop</a>
-        <a href="vacancies/playon/index.html"><span class="d-icon">🔍</span> Find a Team</a>
-        <div class="drawer-divider"></div>
-    </div>
-    <div class="drawer-footer">© 2026 FC Hanley Ltd</div>
+<!-- DRAWER (mobile) -->
+<div class="overlay" id="overlay" onclick="closeDrawer()"></div>
+<nav class="drawer" id="drawer" aria-label="Mobile menu">
+  <button class="close" onclick="closeDrawer()" aria-label="Close menu">✕</button>
+  <a href="coaching-school.html">⚽ Coaching School</a>
+  <a href="holidaycamps.html">🏕️ Holiday Camps</a>
+  <a href="fixtures.html">📅 Fixtures</a>
+  <a href="toptier.html">🎖️ Top Tier Trophies</a>
+  <a href="shop.html">🛒 Shop</a>
+  <a href="vacancies/playon/index.html">🔍 Find a Team</a>
+  <a href="index-main.html">🏠 Full Website</a>
 </nav>
 
 <!-- HEADER -->
-<header id="site-header">
-    <button class="burger-btn" onclick="openDrawer()" aria-label="Open menu">
-        <span></span><span></span><span></span>
-    </button>
-    <a href="index.html" class="header-logo" id="headerLogo">
-        <!-- Ball group: real logo + 3 ghost trail layers -->
-        <div class="ball-group" id="ballGroup">
-            <div class="ghost-shell" style="--ghost-op:0.12; z-index:0;">
-                <div class="ball-ghost ghost-3">
-                    <img src="https://fchanley.com/images/HanleyBadge.png" alt="" aria-hidden="true">
-                </div>
-            </div>
-            <div class="ghost-shell" style="--ghost-op:0.25; z-index:1;">
-                <div class="ball-ghost ghost-2">
-                    <img src="https://fchanley.com/images/HanleyBadge.png" alt="" aria-hidden="true">
-                </div>
-            </div>
-            <div class="ghost-shell" style="--ghost-op:0.45; z-index:2;">
-                <div class="ball-ghost ghost-1">
-                    <img src="https://fchanley.com/images/HanleyBadge.png" alt="" aria-hidden="true">
-                </div>
-            </div>
-            <img class="ball-real" src="https://fchanley.com/images/HanleyBadge.png" alt="FC Hanley Badge">
-        </div>
-        <span class="header-logo-name" id="headerLogoName">FC Hanley</span>
-    </a>
-    <nav class="site-nav">
-        <a href="coaching-school.html">Coaching</a>
-        <a href="holidaycamps.html">Camps</a>
-        <a href="fixtures.html">Fixtures</a>
-        <a href="toptier.html">Trophies</a>
-        <a href="shop.html">Shop</a>
-        <a href="vacancies/playon/index.html" class="nav-cta">Find a Team</a>
-    </nav>
-    <div class="header-spacer"></div>
+<header>
+  <a href="index.html" class="logo">
+    <img src="https://fchanley.com/images/HanleyBadge.png" alt="FC Hanley badge">
+    <span>FC Hanley</span>
+  </a>
+  <nav class="site-nav">
+    <a href="coaching-school.html">Coaching</a>
+    <a href="holidaycamps.html">Camps</a>
+    <a href="fixtures.html">Fixtures</a>
+    <a href="toptier.html">Trophies</a>
+    <a href="shop.html">Shop</a>
+    <a href="index-main.html" class="cta">Full Website →</a>
+  </nav>
+  <button class="burger" onclick="openDrawer()" aria-label="Open menu"><span></span><span></span><span></span></button>
 </header>
 
 <!-- HERO -->
-<section class="hero" style="position:relative;">
+<section class="hero">
+  <!-- Fairy lights -->
+  <div class="lights" aria-hidden="true">
+    <svg viewBox="0 0 1400 60" preserveAspectRatio="none">
+      <path d="M0 8 Q 87 48 175 8 T 350 8 T 525 8 T 700 8 T 875 8 T 1050 8 T 1225 8 T 1400 8" stroke="#2a3d5c" stroke-width="2" fill="none"/>
+      <g>
+        <circle class="bulb" cx="45"   cy="24" r="6" fill="#D7263D"/>
+        <circle class="bulb" cx="130"  cy="24" r="6" fill="#FFB800"/>
+        <circle class="bulb" cx="220"  cy="24" r="6" fill="#00A8FF"/>
+        <circle class="bulb" cx="305"  cy="24" r="6" fill="#1E8E5A"/>
+        <circle class="bulb" cx="395"  cy="24" r="6" fill="#D7263D"/>
+        <circle class="bulb" cx="480"  cy="24" r="6" fill="#FFB800"/>
+        <circle class="bulb" cx="570"  cy="24" r="6" fill="#00A8FF"/>
+        <circle class="bulb" cx="655"  cy="24" r="6" fill="#1E8E5A"/>
+        <circle class="bulb" cx="745"  cy="24" r="6" fill="#D7263D"/>
+        <circle class="bulb" cx="830"  cy="24" r="6" fill="#FFB800"/>
+        <circle class="bulb" cx="920"  cy="24" r="6" fill="#00A8FF"/>
+        <circle class="bulb" cx="1005" cy="24" r="6" fill="#1E8E5A"/>
+        <circle class="bulb" cx="1095" cy="24" r="6" fill="#D7263D"/>
+        <circle class="bulb" cx="1180" cy="24" r="6" fill="#FFB800"/>
+        <circle class="bulb" cx="1270" cy="24" r="6" fill="#00A8FF"/>
+        <circle class="bulb" cx="1355" cy="24" r="6" fill="#1E8E5A"/>
+      </g>
+    </svg>
+  </div>
 
-    <!-- Flying badge — absolutely positioned, sequenced by JS -->
-    <img src="https://fchanley.com/images/HanleyBadge.png"
-         alt="FC Hanley"
-         class="hero-badge-fly"
-         id="heroBadge">
-
-    <!-- ═══════════════════════════════════════════════════
-         HERO VIDEO BACKGROUND
-         Replace the src below with your own footage file.
-         Recommended: MP4, under 8MB, 1920x1080, no sound.
-         Good hosts: Cloudinary (free tier), Bunny.net,
-         or just drop the file into your site folder.
-         ═══════════════════════════════════════════════════ -->
-    <video
-        class="hero-video"
-        src="videos/coachingschoolvid short2.mp4"
-        autoplay muted loop playsinline
-        poster="https://fchanley.com/images/HanleyBadge.png">
-        <!-- poster= is the fallback image shown before video loads on desktop,
-             and permanently on mobile where video is hidden -->
-    </video>
-
-    <!-- Overlay layers — darken and tint the video -->
-    <div class="hero-video-overlay"></div>
-    <div class="hero-video-tint"></div>
-
-    <!-- Subtle pitch line markings on top -->
-    <div class="hero-pitch">
-        <!--
-          Each shape has stroke-dasharray = its own perimeter/circumference,
-          and starts with stroke-dashoffset equal to that same value (invisible).
-          CSS animates dashoffset to 0 = line draws itself.
-          Shapes are grouped and staggered so it reads like a groundskeeper
-          marking out the pitch: boundary → halfway → centre circle → boxes.
-
-          Perimeters:
-            outer rect  (1240×680)  = 2*(1240+680) = 3840
-            corner arcs (quarter ¼ of 2π×22) ≈ 35 each
-            halfway line (680)      = 680
-            centre circle (2π×90)  ≈ 565
-            left penalty box (170×360) = 2*(170+360) = 1060
-            left 6yd box   (65×190)  = 2*(65+190)  = 510
-            right penalty box        = 1060
-            right 6yd box            = 510
-        -->
-        <svg viewBox="0 0 1400 800" preserveAspectRatio="xMidYMid slice" fill="none" stroke="white" stroke-width="1.5">
-
-            <!-- 1. Outer boundary -->
-            <rect class="pitch-draw" style="--len:3840; --delay:0.2s; --dur:1.8s"
-                  x="80" y="60" width="1240" height="680"/>
-
-            <!-- 2. Corner arcs -->
-            <path class="pitch-draw" style="--len:35; --delay:0.3s; --dur:0.3s"
-                  d="M80 80 A22 22 0 0 1 102 60"/>
-            <path class="pitch-draw" style="--len:35; --delay:0.35s; --dur:0.3s"
-                  d="M1298 60 A22 22 0 0 1 1320 80"/>
-            <path class="pitch-draw" style="--len:35; --delay:0.4s; --dur:0.3s"
-                  d="M1320 720 A22 22 0 0 1 1298 740"/>
-            <path class="pitch-draw" style="--len:35; --delay:0.45s; --dur:0.3s"
-                  d="M102 740 A22 22 0 0 1 80 720"/>
-
-            <!-- 3. Halfway line -->
-            <line class="pitch-draw" style="--len:680; --delay:1.4s; --dur:0.6s"
-                  x1="700" y1="60" x2="700" y2="740"/>
-
-            <!-- 4. Centre circle + spot -->
-            <circle class="pitch-draw" style="--len:566; --delay:2.0s; --dur:0.9s"
-                    cx="700" cy="400" r="90"/>
-            <circle cx="700" cy="400" r="4" fill="white" stroke="none"
-                    style="opacity:0; animation: pitch-spot-pop 0.3s ease 2.9s forwards"/>
-
-            <!-- 5. Left penalty box -->
-            <rect class="pitch-draw" style="--len:1060; --delay:2.6s; --dur:0.8s"
-                  x="80" y="220" width="170" height="360"/>
-            <!-- Left 6-yard box -->
-            <rect class="pitch-draw" style="--len:510; --delay:3.1s; --dur:0.5s"
-                  x="80" y="305" width="65" height="190"/>
-            <!-- Left penalty spot -->
-            <circle cx="230" cy="400" r="4" fill="white" stroke="none"
-                    style="opacity:0; animation: pitch-spot-pop 0.3s ease 3.4s forwards"/>
-
-            <!-- 6. Right penalty box -->
-            <rect class="pitch-draw" style="--len:1060; --delay:2.6s; --dur:0.8s"
-                  x="1150" y="220" width="170" height="360"/>
-            <!-- Right 6-yard box -->
-            <rect class="pitch-draw" style="--len:510; --delay:3.1s; --dur:0.5s"
-                  x="1255" y="305" width="65" height="190"/>
-            <!-- Right penalty spot -->
-            <circle cx="1170" cy="400" r="4" fill="white" stroke="none"
-                    style="opacity:0; animation: pitch-spot-pop 0.3s ease 3.4s forwards"/>
-
-        </svg>
+  <div class="hero-inner">
+    <div class="badge-wrap">
+      <img src="https://fchanley.com/images/HanleyBadge.png" alt="FC Hanley">
+      <!-- Santa hat (pure SVG, no image needed) -->
+      <svg class="hat" viewBox="0 0 120 100" aria-hidden="true">
+        <path d="M14 78 C 30 30, 70 6, 104 20 C 92 34, 88 52, 96 76 Z" fill="#D7263D"/>
+        <path d="M14 78 C 30 30, 70 6, 104 20 C 96 26, 92 34, 90 44 C 70 36, 40 48, 14 78Z" fill="#A3172A" opacity=".35"/>
+        <rect x="6" y="70" width="98" height="20" rx="10" fill="#fff"/>
+        <circle cx="106" cy="20" r="11" fill="#fff"/>
+      </svg>
+    </div>
+    <div class="eyebrow">🎄 Season's Greetings from FC Hanley</div>
+    <h1>Merry <span class="red">Christmas</span><br>from FC <span class="gold">Hanley</span></h1>
+    <p class="tag">Thank you to every player, parent, coach, volunteer and sponsor who made this year so special. Have a wonderful Christmas — see you on the pitch in the new year!</p>
+    <div class="btns">
+      <a href="#christmas" class="btn btn-red">Christmas Dates &amp; News</a>
+      <a href="index-main.html" class="btn btn-ghost">Visit the Full Site</a>
     </div>
 
-    <style>
-    /* ── Pitch draw-on animation ──────────────────────────────
-       Each element reads its own --len (perimeter) and --delay
-       from inline custom properties set on the element itself.
-       ──────────────────────────────────────────────────────── */
-    .pitch-draw {
-        stroke-dasharray:  var(--len);
-        stroke-dashoffset: var(--len);   /* fully hidden to start */
-        animation: pitch-line-draw var(--dur, 1s) ease-out var(--delay, 0s) forwards;
-    }
-
-    @keyframes pitch-line-draw {
-        to { stroke-dashoffset: 0; }
-    }
-
-    /* Penalty spots & centre spot pop in after their circle draws */
-    @keyframes pitch-spot-pop {
-        0%   { opacity: 0; transform: scale(0); }
-        60%  { opacity: 1; transform: scale(1.4); }
-        100% { opacity: 1; transform: scale(1);   }
-    }
-
-    /* Respect reduced motion — show pitch immediately, no animation */
-    @media (prefers-reduced-motion: reduce) {
-        .pitch-draw {
-            stroke-dasharray:  none !important;
-            stroke-dashoffset: 0    !important;
-            animation: none         !important;
-        }
-        [style*="pitch-spot-pop"] {
-            opacity: 1 !important;
-            animation: none !important;
-        }
-    }
-    </style>
-
-    <style>
-    /* ── Hero badge kick-in ────────────────────────────────────
-       The badge is pulled OUT of .hero-content so the parent's
-       heroIn fade doesn't interfere. It's absolutely positioned
-       to sit in the same visual spot, fully self-contained.
-       ──────────────────────────────────────────────────────── */
-
-    /* Placeholder keeps the space inside hero-content so the
-       title/eyebrow still sit below where the badge lands      */
-    .hero-badge-placeholder {
-        width: 110px;
-        height: 110px;
-        margin: 0 auto 1.5rem;
-        display: block;
-        visibility: hidden; /* invisible but holds layout space */
-    }
-
-    /* The real badge: absolutely positioned over the placeholder */
-    .hero-badge-fly {
-        position: absolute;
-        width: 110px;
-        height: 110px;
-        object-fit: contain;
-        filter: drop-shadow(0 0 28px rgba(0, 168, 255, 0.45));
-        z-index: 4;
-        /* JS sets top/left after measuring placeholder position  */
-        opacity: 0;
-        pointer-events: none;
-    }
-
-    /* Phase 1: kick in from bottom-left */
-    .hero-badge-fly.kicking {
-        animation: badge-kick 0.75s cubic-bezier(0.15, 0.8, 0.35, 1.1) forwards;
-    }
-
-    /* Phase 2: settle bounces */
-    .hero-badge-fly.settling {
-        animation: badge-settle 0.65s ease-out forwards;
-    }
-
-    /* Phase 3: gentle float loop (matches styles.css float exactly) */
-    .hero-badge-fly.floating {
-        opacity: 1;
-        animation: float 4.5s ease-in-out infinite;
-    }
-
-    @keyframes badge-kick {
-        0% {
-            opacity: 0;
-            transform: translate(-180px, 220px) rotate(-320deg) scale(0.5);
-            filter: drop-shadow(0 0 28px rgba(0,168,255,0.45)) blur(6px);
-        }
-        50% {
-            opacity: 1;
-            filter: drop-shadow(0 0 28px rgba(0,168,255,0.45)) blur(2px);
-        }
-        100% {
-            opacity: 1;
-            transform: translate(0px, -14px) rotate(0deg) scale(1);
-            filter: drop-shadow(0 0 28px rgba(0,168,255,0.45)) blur(0px);
-        }
-    }
-
-    @keyframes badge-settle {
-        0%   { transform: translateY(-14px); opacity: 1; }
-        28%  { transform: translateY(8px);              }
-        52%  { transform: translateY(-6px);             }
-        72%  { transform: translateY(3px);              }
-        88%  { transform: translateY(-1px);             }
-        100% { transform: translateY(0px);  opacity: 1; }
-    }
-
-    /* Reduced motion: skip straight to float, no kick */
-    @media (prefers-reduced-motion: reduce) {
-        .hero-badge-fly {
-            opacity: 1 !important;
-            transform: none !important;
-            animation: float 4.5s ease-in-out infinite !important;
-        }
-        .hero-badge-fly.kicking,
-        .hero-badge-fly.settling { animation: float 4.5s ease-in-out infinite !important; }
-    }
-    </style>
-
-    <div class="hero-content">
-        <!-- Invisible placeholder holds the layout space -->
-        <div class="hero-badge-placeholder" id="badgePlaceholder"></div>
-        <div class="hero-eyebrow">Stoke-on-Trent · Youth & Adult Football</div>
-        <h1 class="hero-title">FC <span class="blue">Hanley</span></h1>
-        <p class="hero-tagline">Passion &nbsp;·&nbsp; Pride &nbsp;·&nbsp; Community</p>
-        <div class="hero-buttons">
-            <a href="vacancies/playon/index.html" class="btn-primary">Find Your Team</a>
-            <a href="coaching-school.html" class="btn-outline">Coaching School</a>
-        </div>
+    <div class="countdown" aria-live="off">
+      <div class="cd"><b id="cd-d">--</b><small>Days</small></div>
+      <div class="cd"><b id="cd-h">--</b><small>Hours</small></div>
+      <div class="cd"><b id="cd-m">--</b><small>Mins</small></div>
+      <div class="cd"><b id="cd-s">--</b><small>Secs</small></div>
     </div>
-    <div class="hero-scroll"><div class="hero-scroll-bar"></div><span>Scroll</span></div>
+    <div class="cd-label" id="cd-label">until Christmas Day 🎅</div>
+  </div>
+
+  <!-- Snowy pitch edge -->
+  <svg class="hero-ground" viewBox="0 0 1400 140" preserveAspectRatio="none" aria-hidden="true">
+    <path d="M0 70 Q 175 30 350 62 T 700 58 T 1050 66 T 1400 50 V140 H0Z" fill="#ffffff" opacity=".12"/>
+    <path d="M0 96 Q 200 66 420 92 T 860 88 T 1400 84 V140 H0Z" fill="#ffffff"/>
+  </svg>
 </section>
 
-
-<!-- ═══════════════════════════════════════════════════════
-     FEATURED BANNER — swap between the three options below
-     Only ONE <section> block should be uncommented at a time
-     ═══════════════════════════════════════════════════════ -->
-
-
-<!-- ▼ TOURNAMENT LIVE — uncomment on the day ▼ -->
-
-<!--<section class="banner-tournament">
-    <div class="banner-inner">
-        <div>
-            <div class="t-label">🔴 JUly 4th & 5th</div>
-            <div class="t-title">Will Brazier<br>Festival of Football</div>
-            <div class="t-sub">Fixtures, Results &amp; Tables</div>
-            <div class="t-details">
-                <div><span class="t-detail-label">Date</span><span class="t-detail-val">Sat 4th &amp; Sun 5th July 2026</span></div>
-                <div><span class="t-detail-label">Age Groups</span><span class="t-detail-val">U7 – U13</span></div>
-                <div><span class="t-detail-label">Location</span><span class="t-detail-val">Northwood Stadium, Stoke-on-Trent</span></div>
-            </div>
-            <a href="https://deanodealo.github.io/FCHanleytournament/" class="btn-live" target="_blank">View Fixtures, Tables &amp; Results →</a>
-        </div>
-        <div class="live-badge-wrap">
-            <div class="live-badge">
-                <span class="live-dot"></span>
-                LIVE
-            </div>
-            <div class="live-sub">Updates in real time</div>
-        </div>
-    </div>
-</section> -->
-
-<!-- ▲ END TOURNAMENT LIVE ▲ -->
-
-
-<!-- ▼ OPTION 2: HOLIDAY CAMP  ▼-->
-<!--<section class="banner-camp">
-    <div class="banner-inner">
-        <div>
-            <div class="camp-label">📣 Now Open for Bookings</div>
-            <div class="camp-title">Summer Performance<br>Football Camp</div>
-            <div class="camp-sub">FC Hanley Holiday Camps 2026</div>
-            <div class="camp-details">
-                <div><span class="camp-detail-label">Dates</span><span class="camp-detail-val">July 27th-31st (more dates to be confirmed soon!)</span></div>
-                <div><span class="camp-detail-label">Times</span><span class="camp-detail-val">09:00am - 3:00pm (Wrap Around also available, 08:30-09:30)</span></div>
-                <div><span class="camp-detail-label">Special Offer</span><span class="camp-detail-val">Pay for 4 days and get the 5th FREE! Just £20 per day.</span></div>
-                <div><span class="camp-detail-label">Ages</span><span class="camp-detail-val">5-14</span></div>
-                <div><span class="camp-detail-label">Location</span><span class="camp-detail-val">FC Hanley, Abbey Lane, Bucknall, ST2 8AJ</span></div>
-            </div>
-            <a href="campregistration.html" class="btn-green">Book Your Place →</a>
-            <a href="holidaycamps.html" class="btn-outline" style="margin-left: 2px; margin-top: 12px; display: inline-block;">More Info</a>
-        </div>
-        <div style="text-align:center;">
-            <img src="https://fchanley.com/images/HanleyBadge.png" style="width:160px; filter:drop-shadow(0 0 30px rgba(74,222,128,0.3));" alt="FC Hanley">
-        </div>
-    </div>
-</section>
-▲ END OPTION 2 ▲ -->
-
-
-<!--▼ OPTION 3: DEFAULT WELCOME (use when nothing specific is on) -->
-<section class="banner-welcome">
-    <div class="welcome-inner">
-        <div class="welcome-eyebrow">Welcome to FC Hanley</div>
-        <div class="welcome-title">Passion. Pride.<br>Community.</div>
-        <p class="welcome-text">FC Hanley is a grassroots football club based in Stoke-on-Trent, built on the values of inclusion, development, and community spirit. From our youngest players on Saturday mornings to our senior men competing in the Staffordshire County Premier Division — everyone has a home at FC Hanley.</p>
-        <div class="welcome-buttons">
-            <a href="vacancies/playon/index.html" class="btn-primary">Find a Team</a>
-            <a href="coaching-school.html" class="btn-outline">Coaching School</a>
-        </div>
-    </div>
-</section> 
-<!--▲ END OPTION 3 ▲-->
-
-
-<!-- ▼ OPTION 4: WENDY JONES WELCOME TO FOOTBALL — LIVE ▼ -->
-<!--<section class="banner-wendy">
-    <div class="banner-inner">
-        <div>
-            <div class="w-label">🔵 This Sunday · 6th September</div>
-            <div class="w-title">Wendy Jones<br>Welcome to Football</div>
-            <div class="w-sub">An U7's Festival of Football, in Wendy's Memory</div>
-            <div class="w-details">
-                <div><span class="w-detail-label">Date</span><span class="w-detail-val">Sunday 6th September 2026</span></div>
-                <div><span class="w-detail-label">Age Group</span><span class="w-detail-val">U7's</span></div>
-                <div><span class="w-detail-label">Location</span><span class="w-detail-val">FC Hanley, off Abbey Lane, Bucknall, ST2 8AJ</span></div>
-            </div>
-            <a href="Wendy.html" class="btn-primary">Find Out More →</a>
-        </div>
-        <div class="wendy-badge-wrap">
-            <div class="wendy-tag">This Sunday</div>
-            <img src="https://fchanley.com/images/HanleyBadge.png" alt="FC Hanley">
-        </div>
-    </div>
-</section> -->
-<!-- ▲ END OPTION 4 ▲ -->
-
-
-<!-- WENDY JONES TRIBUTE -->
-<section class="wendy">
-    <div class="wendy-inner fade-up">
-        <img src="https://fchanley.com/images/wendy.jpg" alt="Wendy Jones" class="wendy-photo">
-        <div class="wendy-content">
-            <div class="wendy-eyebrow">In loving memory</div>
-            <div class="wendy-name">Wendy Jones</div>
-            <div class="wendy-role">Former Chairperson · FC Hanley</div>
-            <p class="wendy-text">Wendy was a founding pillar of FC Hanley — a tireless champion for grassroots football and the community she loved. Her legacy lives on in everything we do at this club. We are proud to support The Wendy Jones Foundation in her honour.</p>
-            <div class="wendy-charity-badge">
-                <div class="dot"></div>
-                <span>Proudly supporting <strong>The Wendy Jones Foundation</strong></span>
-            </div>
-        </div>
-    </div>
-</section>
-
-<!-- SENIOR MEN'S TEAM -->
-<section class="seniors">
-    <div class="seniors-inner">
-        <div class="seniors-text">
-            <div class="section-eyebrow">First Team</div>
-            <div class="seniors-title">Senior Men's<br>Team</div>
-            <div class="seniors-league">
-                <div class="league-dot"></div>
-                Staffordshire County Premier Division
-            </div>
-            <p>FC Hanley's senior men's team compete at the highest level of Staffordshire county football. A proud, hard-working squad representing the community on the pitch every week. Come down and support your local side.</p>
-            <div class="seniors-stats">
-                <div class="stat-box">
-                    <span class="stat-num">1st</span>
-                    <span class="stat-lbl">Division</span>
-                </div>
-                <div class="stat-box">
-                    <span class="stat-num">SNR</span>
-                    <span class="stat-lbl">Level</span>
-                </div>
-                <div class="stat-box">
-                    <span class="stat-num">⚽</span>
-                    <span class="stat-lbl">Weekly</span>
-                </div>
-            </div>
-            <a href="https://fulltime.thefa.com/displayTeam.html?divisionseason=529675453&teamID=997982778#tab-1" class="btn-primary" target="_blank" rel="noopener">View Fixtures &amp; Results →</a>
-        </div>
-        <div class="seniors-visual fade-up">
-            <div class="seniors-badge-wrap">
-                <img src="https://fchanley.com/images/HanleyBadge.png" alt="FC Hanley">
-            </div>
-            <div class="seniors-division-card">
-                <div class="div-label">Competing In</div>
-                <div class="div-name">Staffordshire County<br>Senior League</div>
-                <div class="div-org">Premier Division</div>
-            </div>
-            <div class="seniors-links">
-                <a href="https://fulltime.thefa.com/displayTeam.html?divisionseason=529675453&teamID=997982778#tab-1" class="btn-sm-primary" target="_blank" rel="noopener">Fixtures</a>
-            </div>
-        </div>
-    </div>
-</section>
-
-<!-- EXPLORE THE CLUB -->
-<section class="explore">
-    <div class="explore-header fade-up">
-        <p>Explore the Club</p>
-        <h2>Everything You Need</h2>
-    </div>
-    <div class="explore-grid">
-        <a href="fixtures.html" class="explore-card fade-up">
-            <span class="explore-card-icon">📅</span>
-            <div class="explore-card-title">Fixtures &amp; Results</div>
-            <div class="explore-card-desc">Schedules and results for all FC Hanley teams this season</div>
-        </a>
-        <a href="coaching-school.html" class="explore-card fade-up">
-            <span class="explore-card-icon">⚽</span>
-            <div class="explore-card-title">Coaching School</div>
-            <div class="explore-card-desc">Saturday morning sessions from age 4 — all abilities welcome</div>
-        </a>
-        <a href="holidaycamps.html" class="explore-card fade-up">
-            <span class="explore-card-icon">🏕️</span>
-            <div class="explore-card-title">Holiday Camps</div>
-            <div class="explore-card-desc">Full-day performance camps every school holiday</div>
-        </a>
-        <a href="https://www.facebook.com/FCHanley" class="explore-card fade-up">
-            <span class="explore-card-icon">📰</span>
-            <div class="explore-card-title">News &amp; Events</div>
-            <div class="explore-card-desc">Latest club news, match reports, and upcoming events</div>
-        </a>
-        <a href="toptier.html" class="explore-card fade-up">
-            <span class="explore-card-icon">🏆</span>
-            <div class="explore-card-title">Trophies &amp; Medals</div>
-            <div class="explore-card-desc">Quality awards for your team — browse the Top Tier range</div>
-        </a>
-        <a href="shop.html" class="explore-card fade-up">
-            <span class="explore-card-icon">🛒</span>
-            <div class="explore-card-title">Club Shop</div>
-            <div class="explore-card-desc">Official FC Hanley kit and merchandise</div>
-        </a>
-        <a href="vacancies/playon/index.html" class="explore-card fade-up">
-            <span class="explore-card-icon">🔍</span>
-            <div class="explore-card-title">Find a Team</div>
-            <div class="explore-card-desc">Search vacancies across all age groups and abilities</div>
-        </a>
-        <a href="#location" class="explore-card fade-up">
-            <span class="explore-card-icon">📍</span>
-            <div class="explore-card-title">Find Us</div>
-            <div class="explore-card-desc">Based off Abbey Lane, Bucknall, Stoke-on-Trent — free parking on site</div>
-        </a>
-    </div>
+<!-- MESSAGE -->
+<section class="message">
+  <div class="wrap fade">
+    <div class="holly" aria-hidden="true">🎄⚽🎄</div>
+    <div class="s-eyebrow" style="margin-top:.8rem">A Message from the Club</div>
+    <h2 class="s-title">What a Year It's Been</h2>
+    <p>From Saturday mornings at the Coaching School to our holiday camps, every one of our Junior &amp; Youth teams giving their all week in, week out, the Will Brazier Festival of Football and our senior men lifting the Senior Challenge Vase — 2026 has been a year to be proud of.</p>
+    <p>None of it happens without the volunteers giving up their weekends, the parents on the touchline in all weathers, and the sponsors who back grassroots football in Stoke-on-Trent. From all of us: thank you, and Merry Christmas.</p>
+    <div class="sign">— Everyone at FC Hanley 💙</div>
+  </div>
 </section>
 
 <!-- ═══════════════════════════════════════════════════════
-     CLUB UPDATES — add/remove cards below as needed
-     To add a new update: copy one .update-card block
-     To remove an update: delete the .update-card block
-     Tags: 🏆 Trophy Win | 📣 Announcement | ⚽ Match Report
-           🏕️ Holiday Camp | 📅 Fixture News | 🎉 Club News
+     CHRISTMAS AT THE CLUB — ✏️ UPDATE dates/text
+     Copy or delete .x-card blocks as needed.
      ═══════════════════════════════════════════════════════ -->
-<section class="club-updates">
-    <div class="section-header fade-up">
-        <div class="section-eyebrow">Latest</div>
-        <h2 class="section-title">Club Updates</h2>
+<section id="christmas">
+  <div class="wrap">
+    <div class="s-head fade">
+      <div class="s-eyebrow">Christmas at the Club</div>
+      <h2 class="s-title">Festive Dates &amp; News</h2>
     </div>
-    <div class="updates-grid">
+    <div class="xmas-grid">
 
-        <!-- UPDATE CARD — copy this block to add more -->
-        <div class="update-card fade-up">
-            <div class="update-tag">🏆 Trophy Win</div>
-            <h3>Senior Challenge Vase Champions!</h3>
-            <p>Our senior men's team claimed the Senior Challenge Vase, beating Wyrley United 2-5 in a brilliant final at Stan Robinson Stadium, Stafford. An incredible achievement for the whole club!</p>
-            <span class="update-date">April 2026</span>
-        </div>
-        <!-- END UPDATE CARD -->
+      <div class="x-card fade">
+        <div class="ico">⏸️</div>
+        <h3>Coaching School Christmas Break</h3>
+        <p>There's no Coaching School on Saturday 26th December or Saturday 2nd January. We'll be back refreshed and ready in the new year!</p>
+        <span class="when">🎄 Last session: Sat 19th Dec</span>
+        <span class="when">⚽ Back on: Sat 9th Jan</span>
+      </div>
 
-        <div class="update-card fade-up">
-            <div class="update-tag">🏕️ 2026/27 Season </div>
-            <h3>The 2026/27 Season is Here!</h3>
-            <p>Youth and Adult seasons are now underway. Join us for an exciting year of football!</p>
-            <span class="update-date">Sept 2026</span>
-        </div>
 
-<div class="update-card fade-up">
-            <div class="update-tag">📣 Announcement </div>
-            <h3>Saturday Soccer School</h3>
-            <p>Every Saturday Morning from 9am.  Join our FA and UEFA qualified coaches for fun and inclusive sessions!  Looking for a team?  Ask about our current vacancies</p>
-            <span class="update-date">Sept 2026</span>
-        </div>
+      <div class="x-card fade">
+        <div class="ico">🎁</div>
+        <h3>Christmas Fixtures</h3>
+        <p>Keep an eye on fixtures over the festive period — some games may be moved or postponed due to weather and the holidays.</p>
+        <a href="fixtures.html" class="more">Check fixtures →</a>
+      </div>
 
-        <!-- ADD MORE CARDS HERE — example below, delete or keep:
-        <div class="update-card fade-up">
-            <div class="update-tag">📣 Announcement</div>
-            <h3>Your headline here</h3>
-            <p>Your update text here.</p>
-            <span class="update-date">Month Year</span>
-        </div>
-        -->
+      <div class="x-card fade">
+        <div class="ico">🌟</div>
+        <h3>See You in 2027</h3>
+        <p>New players are always welcome. Fancy starting the new year with a new team? Browse our vacancies across every age group.</p>
+        <a href="vacancies/playon/index.html" class="more">Find a team →</a>
+      </div>
 
     </div>
+  </div>
 </section>
 
-
-<!-- FEATURES -->
-<section class="features">
-    <div class="section-header fade-up">
-        <div class="section-eyebrow">What We Offer</div>
-        <h2 class="section-title">Everything Football</h2>
+<!-- ADVENT-STYLE QUICK LINKS -->
+<section class="advent">
+  <div class="wrap">
+    <div class="s-head fade">
+      <div class="s-eyebrow">Open a Door</div>
+      <h2 class="s-title">Explore the Club</h2>
     </div>
-    <div class="features-grid">
-        <div class="feature-card fade-up">
-            <div class="feature-label">Every Saturday · 9am</div>
-            <h3>Coaching School</h3>
-            <p>All welcome from age 4. Multiple age groups delivered by FA-qualified coaches in a fun, inclusive environment every Saturday morning.</p>
-            <a href="coaching-school.html">Find out more →</a>
-        </div>
-        <div class="feature-card fade-up">
-            <div class="feature-label">Every School Holiday</div>
-            <h3>Performance Camps</h3>
-            <p>Full days of technical coaching and fun with our UEFA and FA qualified staff. A great development experience for all abilities and age groups.</p>
-            <a href="holidaycamps.html">View upcoming camps →</a>
-        </div>
-        <div class="feature-card fade-up">
-            <div class="feature-label">Throughout the Season</div>
-            <h3>Competitive Teams</h3>
-            <p>Take part in local leagues and tournaments with our competitive teams. Multiple age groups from youth through to our senior men's side.</p>
-            <a href="fixtures.html">View fixtures →</a>
-        </div>
-        <div class="feature-card fade-up">
-            <div class="feature-label">On Site · Free Parking</div>
-            <h3>Café &amp; Facilities</h3>
-            <p>Full onsite facilities including our café serving hot and cold food and drinks — including the famous Torpedo Sub Roll you won't want to miss.</p>
-            <a>Hungry!?</a>
-        </div>
-        <div class="feature-card fade-up">
-            <div class="feature-label">Trophies &amp; Awards</div>
-            <h3>Top Tier Trophies</h3>
-            <p>Quality trophies, medals and awards for every occasion. From league winners to end-of-season player awards, we have you covered.</p>
-            <a href="toptier.html">Browse range →</a>
-        </div>
-        <div class="feature-card fade-up">
-            <div class="feature-label">Official Merchandise</div>
-            <h3>Club Shop</h3>
-            <p>Official FC Hanley kit and club merchandise. Represent the club with pride on and off the pitch.</p>
-            <a href="shop.html">Visit the shop →</a>
-        </div>
+    <div class="doors">
+      <a href="coaching-school.html" class="door fade"><span class="num">1</span><span class="e">⚽</span><b>Coaching School</b><small>Saturdays from age 4</small></a>
+      <a href="holidaycamps.html" class="door fade"><span class="num">2</span><span class="e">🏕️</span><b>Holiday Camps</b><small>Every school holiday</small></a>
+      <a href="fixtures.html" class="door fade"><span class="num">3</span><span class="e">📅</span><b>Fixtures</b><small>All teams, all season</small></a>
+      <a href="shop.html" class="door fade"><span class="num">4</span><span class="e">🛒</span><b>Club Shop</b><small>Official kit &amp; merch</small></a>
+      <a href="toptier.html" class="door fade"><span class="num">5</span><span class="e">🏆</span><b>Trophies</b><small>Top Tier range</small></a>
+      <a href="https://www.facebook.com/FCHanley" target="_blank" rel="noopener" class="door fade"><span class="num">6</span><span class="e">📣</span><b>Club News</b><small>Follow us on Facebook</small></a>
+      <a href="subz.html" class="door fade"><span class="num">7</span><span class="e">🥖</span><b>Café Menu</b><small>Home of the Torpedo Sub</small></a>
+      <a href="vacancies/playon/index.html" class="door fade"><span class="num">8</span><span class="e">🔍</span><b>Find a Team</b><small>Powered by PlayOn</small></a>
     </div>
-</section>
-
-<!-- WHY JOIN -->
-<section class="why-join">
-    <div class="section-header fade-up">
-        <div class="section-eyebrow">Why FC Hanley</div>
-        <h2 class="section-title" style="color:white">More Than A Club</h2>
-    </div>
-    <div class="why-grid">
-        <div class="why-card fade-up">
-            <div class="why-card-num">01</div>
-            <h3>Join a Team</h3>
-            <p>We welcome all abilities across multiple age groups, from age 4 upwards. Become part of a proud, inclusive community where everyone has a place regardless of experience.</p>
-        </div>
-        <div class="why-card fade-up">
-            <div class="why-card-num">02</div>
-            <h3>Player Development</h3>
-            <p>Our UEFA and FA-qualified coaches run high-energy weekly sessions focused on technical skills, teamwork, and most importantly — fun.</p>
-        </div>
-        <div class="why-card fade-up">
-            <div class="why-card-num">03</div>
-            <h3>Leagues &amp; Tournaments</h3>
-            <p>Compete throughout the season in local leagues and cup competitions. There is always something to play for at every age group across the club.</p>
-        </div>
-        <div class="why-card fade-up">
-            <div class="why-card-num">04</div>
-            <h3>A Pathway to Senior Football</h3>
-            <p>From Saturday morning coaching at age 4 through to our senior men's team competing in the Staffordshire County Premier Division — FC Hanley offers a full football journey.</p>
-        </div>
-    </div>
-</section>
-
-<!-- FIND A TEAM -->
-<section class="find-team">
-    <div class="find-team-inner">
-        <div class="find-team-text fade-up">
-            <div class="section-eyebrow">Player Vacancies</div>
-            <h2>Find Your Perfect Team</h2>
-            <p>Browse the latest FC Hanley team and coaching vacancies. Search for a team that suits your ability and age group, and take the next step in your football journey.</p>
-            <a href="vacancies/playon/index.html" class="btn-primary">Search Vacancies →</a>
-        </div>
-        <div class="find-team-visual fade-up">
-            <img src="https://fchanley.com/images/logo.png" alt="PlayOn">
-            <p>Powered by PlayOn — the UK's grassroots football platform</p>
-        </div>
-    </div>
-</section>
-
-
-<!-- FACEBOOK FEED -->
-<section class="homepage-facebook">
-    <div class="homepage-facebook-inner">
-        <div class="section-header fade-up">
-            <div class="section-eyebrow">Follow Us</div>
-            <h2 class="section-title">FC Hanley on Facebook</h2>
-        </div>
-        <div class="facebook-embed-wrap fade-up">
-            <div class="fb-page"
-                data-href="https://www.facebook.com/FCHanley/"
-                data-tabs="timeline"
-                data-width="500"
-                data-height="600"
-                data-small-header="false"
-                data-adapt-container-width="true"
-                data-hide-cover="false"
-                data-show-facepile="true">
-                <blockquote cite="https://www.facebook.com/FCHanley/" class="fb-xfbml-parse-ignore">
-                    <a href="https://www.facebook.com/FCHanley/">FC Hanley on Facebook</a>
-                </blockquote>
-            </div>
-        </div>
-        <div class="facebook-follow-cta fade-up">
-            <a href="https://www.facebook.com/FCHanley" target="_blank" rel="noopener" class="btn-primary">Follow on Facebook →</a>
-        </div>
-    </div>
-</section>
-
-<!-- Facebook SDK -->
-<div id="fb-root"></div>
-<script async defer crossorigin="anonymous"
-    src="https://connect.facebook.net/en_GB/sdk.js#xfbml=1&version=v22.0"></script>
-
-    <!-- LOCATION -->
-<section class="location">
-    <div class="location-inner">
-        <div class="fade-up">
-            <h2>Find<br>Us Here</h2>
-            <div class="loc-detail"><span class="loc-icon">📍</span><div><span class="loc-label">Address</span><span class="loc-val">FC Hanley, off Abbey Lane, Bucknall, ST2 8AJ</span></div></div>
-            <div class="loc-detail"><span class="loc-icon">⚽</span><div><span class="loc-label">Saturday Coaching</span><span class="loc-val">Every Saturday from 9:00am — All welcome</span></div></div>
-            <div class="loc-detail"><span class="loc-icon">🚗</span><div><span class="loc-label">Parking</span><span class="loc-val">Free parking available on site</span></div></div>
-            <div class="loc-detail"><span class="loc-icon">✉️</span><div><span class="loc-label">Contact</span><span class="loc-val"><a href="mailto:contact@fchanley.club">contact@fchanley.club</a></span></div></div>
-        </div>
-        <div class="map-wrap fade-up">
-            <iframe src="https://www.google.com/maps/embed?pb=!1m17!1m12!1m3!1d2399.5563454602056!2d-2.15194591100012!3d53.0283379005154!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m2!1m1!2zNTPCsDAxJzQyLjAiTiAywrAwOCc0OS41Ilc!5e0!3m2!1sen!2suk!4v1751888674928!5m2!1sen!2suk" loading="lazy" referrerpolicy="no-referrer-when-downgrade" title="FC Hanley Location"></iframe>
-        </div>
-    </div>
+  </div>
 </section>
 
 <!-- SPONSORS -->
-<section class="sponsors" id="sponsorsSection">
-
-    <!-- Glowing blue football that rolls across on scroll into view -->
-    <div class="sponsor-ball-track" id="sponsorBallTrack" aria-hidden="true">
-        <svg class="sponsor-ball" id="sponsorBall"
-             viewBox="0 0 50 50" xmlns="http://www.w3.org/2000/svg">
-            <defs>
-                <clipPath id="ballClip"><circle cx="25" cy="25" r="20"/></clipPath>
-                <radialGradient id="ballGrad" cx="38%" cy="32%" r="65%">
-                    <stop offset="0%" stop-color="#1e3a6e"/>
-                    <stop offset="100%" stop-color="#0a1628"/>
-                </radialGradient>
-            </defs>
-            <!-- Ball body -->
-            <circle cx="25" cy="25" r="20" fill="url(#ballGrad)"/>
-            <!-- Jabulani swoosh panels clipped to ball -->
-            <g clip-path="url(#ballClip)" fill="none" stroke-linecap="round">
-                <!-- Gold swoosh left -->
-                <path d="M5 18 Q14 22 13 32 Q12 40 20 46"  stroke="#c9a84c" stroke-width="3"/>
-                <!-- Blue swoosh right -->
-                <path d="M45 18 Q36 22 37 32 Q38 40 30 46" stroke="#00a8ff" stroke-width="3"/>
-                <!-- Gold cross sweep -->
-                <path d="M5 30 Q15 26 25 27 Q35 28 45 24"  stroke="#c9a84c" stroke-width="2" opacity="0.6"/>
-                <!-- Blue inner sweep -->
-                <path d="M8 20 Q18 28 25 26 Q33 24 44 30"  stroke="#00a8ff" stroke-width="1.5" opacity="0.45"/>
-            </g>
-            <!-- Outer rim -->
-            <circle cx="25" cy="25" r="20" fill="none" stroke="#c9a84c" stroke-width="1.4"/>
-        </svg>
-    </div>
-
-    <div class="sponsors-lbl">Our proud sponsors</div>
-    <div class="sponsors-wrap">
-        <div class="sponsors-track">
-            <img class="sponsor-img" src="https://fchanley.com/images/PCT.jpg"          alt="PCT Coaching">
-            <img class="sponsor-img" src="https://fchanley.com/images/withey.jpeg"      alt="Withey Grounds Maintenance">
-            <img class="sponsor-img" src="https://fchanley.com/images/Northwood.jpeg"   alt="Northwood Community Sports">
-            <img class="sponsor-img" src="https://fchanley.com/images/futureplast.jpeg" alt="Future Plastering">
-            <img class="sponsor-img" src="https://fchanley.com/images/colclough.jpeg"   alt="Colclough Jones Flooring">
-            <img class="sponsor-img" src="https://fchanley.com/images/toptier.jpg"      alt="Top Tier Trophies">
-            <img class="sponsor-img" src="https://fchanley.com/images/dealo.PNG"        alt="dealo">
-            <img class="sponsor-img" src="https://fchanley.com/images/PCT.jpg"          alt="PCT Coaching">
-            <img class="sponsor-img" src="https://fchanley.com/images/withey.jpeg"      alt="Withey Grounds Maintenance">
-            <img class="sponsor-img" src="https://fchanley.com/images/Northwood.jpeg"   alt="Northwood Community Sports">
-            <img class="sponsor-img" src="https://fchanley.com/images/futureplast.jpeg" alt="Future Plastering">
-            <img class="sponsor-img" src="https://fchanley.com/images/colclough.jpeg"   alt="Colclough Jones Flooring">
-            <img class="sponsor-img" src="https://fchanley.com/images/toptier.jpg"      alt="Top Tier Trophies">
-            <img class="sponsor-img" src="https://fchanley.com/images/dealo.PNG"        alt="dealo">
-        </div>
-    </div>
+<section class="sponsors">
+  <div class="lbl">Thank you to our sponsors 🎄</div>
+  <div class="track">
+    <img src="https://fchanley.com/images/PCT.jpg" alt="PCT Coaching">
+    <img src="https://fchanley.com/images/withey.jpeg" alt="Withey Grounds Maintenance">
+    <img src="https://fchanley.com/images/Northwood.jpeg" alt="Northwood Community Sports">
+    <img src="https://fchanley.com/images/futureplast.jpeg" alt="Future Plastering">
+    <img src="https://fchanley.com/images/colclough.jpeg" alt="Colclough Jones Flooring">
+    <img src="https://fchanley.com/images/toptier.jpg" alt="Top Tier Trophies">
+    <img src="https://fchanley.com/images/PCT.jpg" alt="" aria-hidden="true">
+    <img src="https://fchanley.com/images/withey.jpeg" alt="" aria-hidden="true">
+    <img src="https://fchanley.com/images/Northwood.jpeg" alt="" aria-hidden="true">
+    <img src="https://fchanley.com/images/futureplast.jpeg" alt="" aria-hidden="true">
+    <img src="https://fchanley.com/images/colclough.jpeg" alt="" aria-hidden="true">
+    <img src="https://fchanley.com/images/toptier.jpg" alt="" aria-hidden="true">
+  </div>
 </section>
 
 <!-- FOOTER -->
-<footer class="site-footer">
-    <div class="footer-inner-grid">
-        <div class="footer-top">
-            <div class="footer-brand">
-                <img src="https://fchanley.com/images/HanleyBadge.png" alt="FC Hanley">
-                <p>Grassroots football club based in Stoke-on-Trent. Passion. Pride. Community.</p>
-                <div class="footer-socials">
-                    <a href="https://www.facebook.com/FCHanley" class="footer-social" target="_blank" rel="noopener">f</a>
-                </div>
-            </div>
-            <div class="footer-col">
-                <h4>Club</h4>
-                <a href="fixtures.html">Fixtures</a>
-                <a href="toptier.html">Trophies</a>
-                <a href="shop.html">Shop</a>
-            </div>
-            <div class="footer-col">
-                <h4>Community</h4>
-                <a href="vacancies/playon/index.html">Find a Team</a>
-                <a href="coaching-school.html">Coaching School</a>
-                <a href="holidaycamps.html">Holiday Camps</a>
-            </div>
-            <div class="footer-col">
-                <h4>Info</h4>
-                <a href="mailto:contact@fchanley.club">contact@fchanley.club</a>
-                <a href="https://www.staffordshirefa.com/" target="_blank" rel="noopener">Staffordshire FA</a>
-                <a href="https://find-and-update.company-information.service.gov.uk/company/09565826" target="_blank" rel="noopener">Companies House</a>
-            </div>
-        </div>
-        <div class="footer-bottom">
-    <span>© 2026 FC Hanley Ltd (09565826). All rights reserved.</span>
-    <a href="https://deanodealo.github.io/dealo/" style="display:flex; align-items:center; gap:0.5rem; color:rgba(255,255,255,0.25); font-size:0.78rem;">
-        Site by <img src="images/dealo.PNG" alt="Site Designer" style="height:48px;">
-    </a>
-</div>
-    </div>
+<footer>
+  <img class="badge" src="https://fchanley.com/images/HanleyBadge.png" alt="FC Hanley">
+  <div>FC Hanley, off Abbey Lane, Bucknall, ST2 8AJ · <a href="mailto:contact@fchanley.club">contact@fchanley.club</a></div>
+  <div class="links">
+    <a href="index-main.html">Full Website</a>
+    <a href="coaching-school.html">Coaching</a>
+    <a href="holidaycamps.html">Camps</a>
+    <a href="fixtures.html">Fixtures</a>
+    <a href="https://www.facebook.com/FCHanley" target="_blank" rel="noopener">Facebook</a>
+  </div>
+  <div class="small">© 2026 FC Hanley Ltd (09565826). All rights reserved. · Site by Dealo</div>
 </footer>
 
-<script src="js/main.js"></script>
 <script>
-// ── Header ball-roll animation ───────────────────────────────
-// Fires once on page load. CSS handles desktop vs mobile behaviour.
-(function () {
-    const ballGroup = document.getElementById('ballGroup');
-    const logoName  = document.getElementById('headerLogoName');
-    if (!ballGroup || !logoName) return;
+/* Drawer */
+function openDrawer(){document.getElementById('drawer').classList.add('open');document.getElementById('overlay').classList.add('open');document.body.style.overflow='hidden'}
+function closeDrawer(){document.getElementById('drawer').classList.remove('open');document.getElementById('overlay').classList.remove('open');document.body.style.overflow=''}
 
-    setTimeout(function () {
-        ballGroup.classList.add('anim');
-        logoName.classList.add('anim');
-    }, 150);
-}());
+/* Countdown to Christmas (auto rolls to next year after Boxing Day) */
+(function(){
+  const pad=n=>String(n).padStart(2,'0');
+  const el=id=>document.getElementById(id);
+  function target(){
+    const now=new Date(); let y=now.getFullYear();
+    if(now.getMonth()===11 && now.getDate()>26) y++;
+    return new Date(y,11,25,0,0,0);
+  }
+  function tick(){
+    const diff=target()-new Date();
+    if(diff<=0){
+      ['cd-d','cd-h','cd-m','cd-s'].forEach(i=>el(i).textContent='🎄');
+      el('cd-label').textContent='Merry Christmas from all at FC Hanley! 🎅';
+      return;
+    }
+    el('cd-d').textContent=pad(Math.floor(diff/864e5));
+    el('cd-h').textContent=pad(Math.floor(diff%864e5/36e5));
+    el('cd-m').textContent=pad(Math.floor(diff%36e5/6e4));
+    el('cd-s').textContent=pad(Math.floor(diff%6e4/1e3));
+  }
+  tick(); setInterval(tick,1000);
+})();
+
+/* Fade-up on scroll */
+(function(){
+  const io=new IntersectionObserver(es=>es.forEach((e,i)=>{if(e.isIntersecting){setTimeout(()=>e.target.classList.add('in'),i*70);io.unobserve(e.target)}}),{threshold:.12});
+  document.querySelectorAll('.fade').forEach(el=>io.observe(el));
+})();
+
+/* Snowfall (light, pauses when tab hidden, off for reduced motion) */
+(function(){
+  if(window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  const c=document.getElementById('snow'), x=c.getContext('2d');
+  let W,H,flakes=[];
+  function size(){W=c.width=innerWidth;H=c.height=innerHeight;
+    const n=Math.min(140,Math.round(W*H/14000));
+    flakes=Array.from({length:n},()=>({x:Math.random()*W,y:Math.random()*H,r:Math.random()*2.6+.8,s:Math.random()*.8+.35,d:Math.random()*Math.PI*2,o:Math.random()*.5+.4}));}
+  function draw(){
+    x.clearRect(0,0,W,H);
+    for(const f of flakes){
+      f.y+=f.s; f.d+=.01; f.x+=Math.sin(f.d)*.4;
+      if(f.y>H+5){f.y=-5;f.x=Math.random()*W}
+      x.beginPath(); x.arc(f.x,f.y,f.r,0,Math.PI*2);
+      x.fillStyle='rgba(255,255,255,'+f.o+')'; x.fill();
+    }
+    raf=requestAnimationFrame(draw);
+  }
+  let raf; size(); draw();
+  addEventListener('resize',size);
+  document.addEventListener('visibilitychange',()=>{if(document.hidden)cancelAnimationFrame(raf);else draw()});
+})();
 </script>
-<script>
-// ── Hero badge kick-in sequencer ─────────────────────────────
-// Measures where the placeholder sits, positions the flying badge
-// over it, then runs: kick → settle → float
-(function () {
-    const badge       = document.getElementById('heroBadge');
-    const placeholder = document.getElementById('badgePlaceholder');
-    if (!badge || !placeholder) return;
-
-    function positionOverPlaceholder() {
-        const r = placeholder.getBoundingClientRect();
-        const s = badge.parentElement.getBoundingClientRect();
-        badge.style.top  = (r.top  - s.top)  + 'px';
-        badge.style.left = (r.left - s.left) + 'px';
-    }
-
-    // Reposition on resize so badge tracks the placeholder correctly
-    window.addEventListener('resize', positionOverPlaceholder);
-
-    function runSequence() {
-        positionOverPlaceholder();
-
-        // Phase 1 — kick in (0.75s, starts after 0.3s page settle)
-        setTimeout(function () {
-            badge.classList.add('kicking');
-
-            badge.addEventListener('animationend', function onKickEnd() {
-                badge.removeEventListener('animationend', onKickEnd);
-                badge.classList.remove('kicking');
-
-                // Phase 2 — settle bounces (0.65s)
-                badge.classList.add('settling');
-
-                badge.addEventListener('animationend', function onSettleEnd() {
-                    badge.removeEventListener('animationend', onSettleEnd);
-                    badge.classList.remove('settling');
-
-                    // Phase 3 — hand off to gentle float loop
-                    badge.classList.add('floating');
-                });
-            });
-        }, 300);
-    }
-
-    if (document.readyState === 'complete') {
-        runSequence();
-    } else {
-        window.addEventListener('load', runSequence);
-    }
-}());
-</script>
-
-<style>
-/* ── Sponsor ball roll ──────────────────────────────────────
-   Glowing football rolls across the top of the sponsor
-   strip once when the section scrolls into view.
-   ──────────────────────────────────────────────────────── */
-.sponsor-ball-track {
-    position: relative;
-    height: 44px;
-    overflow: visible;
-    pointer-events: none;
-    margin-bottom: -8px;
-}
-.sponsor-ball {
-    position: absolute;
-    top: 0;
-    left: -52px;
-    width: 44px;
-    height: 44px;
-    opacity: 0;
-    filter: drop-shadow(0 0 8px rgba(201, 168, 76, 0.6));
-}
-.sponsor-ball.rolling {
-    animation:
-        sponsor-ball-move 1.8s cubic-bezier(0.4, 0, 0.6, 1) forwards,
-        sponsor-ball-spin 1.8s linear forwards,
-        sponsor-ball-fade 1.8s ease forwards;
-}
-@keyframes sponsor-ball-move {
-    0%   { left: -52px; }
-    100% { left: var(--ball-end, 110%); }
-}
-@keyframes sponsor-ball-spin {
-    0%   { transform: rotate(0deg);   }
-    100% { transform: rotate(720deg); }
-}
-@keyframes sponsor-ball-fade {
-    0%   { opacity: 0; }
-    8%   { opacity: 1; }
-    80%  { opacity: 1; }
-    100% { opacity: 0; }
-}
-.sponsor-ghost {
-    position: absolute;
-    top: 0;
-    width: 44px;
-    height: 44px;
-    pointer-events: none;
-}
-.sponsor-ghost.rolling {
-    animation:
-        sponsor-ball-move  1.8s cubic-bezier(0.4, 0, 0.6, 1) forwards,
-        sponsor-ball-spin  1.8s linear forwards,
-        sponsor-ghost-fade 1.8s ease forwards;
-}
-@keyframes sponsor-ghost-fade {
-    0%   { opacity: 0;    }
-    10%  { opacity: 1;    }
-    75%  { opacity: 1;    }
-    100% { opacity: 0;    }
-}
-@media (prefers-reduced-motion: reduce) {
-    .sponsor-ball.rolling,
-    .sponsor-ghost.rolling { animation: none !important; opacity: 0 !important; }
-}
-</style>
-
-<script>
-/* ── Sponsor ball roll trigger ──────────────────────────── */
-(function () {
-    const section = document.getElementById('sponsorsSection');
-    const track   = document.getElementById('sponsorBallTrack');
-    const ball    = document.getElementById('sponsorBall');
-    if (!section || !ball || !track) return;
-
-    /* Clone the ball SVG for ghost layers */
-    function makeGhost(blurPx, opacity) {
-        const g = ball.cloneNode(true);
-        g.removeAttribute('id');
-        g.classList.add('sponsor-ghost');
-        g.style.opacity = '0';
-        g.style.filter  = 'drop-shadow(0 0 6px rgba(0,168,255,0.3)) blur(' + blurPx + 'px)';
-        track.insertBefore(g, ball);
-        return g;
-    }
-
-    const ghost2 = makeGhost(2.5, 0.2);
-    const ghost1 = makeGhost(1,   0.4);
-
-    let fired = false;
-
-    const observer = new IntersectionObserver(function (entries) {
-        entries.forEach(function (entry) {
-            if (entry.isIntersecting && !fired) {
-                fired = true;
-                observer.disconnect();
-
-                const endPx = track.offsetWidth + 52;
-                [ball, ghost1, ghost2].forEach(function (el) {
-                    el.style.setProperty('--ball-end', endPx + 'px');
-                });
-
-                /* Ghosts staggered slightly behind */
-                setTimeout(function () { ghost2.classList.add('rolling'); }, 90);
-                setTimeout(function () { ghost1.classList.add('rolling'); }, 45);
-                setTimeout(function () { ball.classList.add('rolling');   }, 0);
-            }
-        });
-    }, { threshold: 0.3 });
-
-    observer.observe(section);
-}());
-</script>
-
 </body>
 </html>
